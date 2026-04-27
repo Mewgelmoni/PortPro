@@ -1,0 +1,108 @@
+﻿<Page x:Class="PortPro.Pages.PopularPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      mc:Ignorable="d" 
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="Популярные проекты"
+      Background="White">
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Верхняя панель с кнопкой назад и заголовком -->
+        <Grid Grid.Row="0" Margin="0,0,0,10" VerticalAlignment="Center" Height="40">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Content="← Назад" Click="BackButton_Click" 
+                    Style="{StaticResource BackButtonStyle}" 
+                    Grid.Column="0" VerticalAlignment="Center" Width="80" Height="30"/>
+
+            <TextBlock Text="Популярные проекты" 
+                       FontSize="24" FontWeight="Bold" 
+                       Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+            <Border Grid.Column="2" Width="80" />
+        </Grid>
+
+        <!-- Фильтры: Категория и Сортировка -->
+        <StackPanel Orientation="Horizontal" Grid.Row="1" Margin="0,0,0,10" HorizontalAlignment="Center" >
+            <ComboBox Name="CategoryComboBox" Width="200" Margin="5" SelectedIndex="0"
+                      SelectionChanged="CategoryComboBox_SelectionChanged">
+                <ComboBoxItem>Все категории</ComboBoxItem>
+                <ComboBoxItem>Графический дизайн</ComboBoxItem>
+                <ComboBoxItem>UX/UI</ComboBoxItem>
+                <ComboBoxItem>Веб-дизайн</ComboBoxItem>
+            </ComboBox>
+
+            <ComboBox Name="SortComboBox" Width="200" Margin="5" SelectedIndex="0"
+                      SelectionChanged="SortComboBox_SelectionChanged">
+                <ComboBoxItem>Сортировка</ComboBoxItem>
+                <ComboBoxItem>По популярности</ComboBoxItem>
+                <ComboBoxItem>По дате</ComboBoxItem>
+                <ComboBoxItem>По рейтингу</ComboBoxItem>
+            </ComboBox>
+        </StackPanel>
+
+        <!-- Список работ -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <ItemsControl Name="WorksItems">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Margin="10" 
+                                Width="250" 
+                                Height="250"
+                                CornerRadius="5"
+                                BorderThickness="1"
+                                BorderBrush="#bdc3c7"
+                                Background="White"
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <Image Source="{Binding ImagePath}" Stretch="UniformToFill"
+                                       Cursor="Hand" MouseLeftButtonUp="Work_MouseLeftButtonUp"/>
+                                <Border Background="#80000000" VerticalAlignment="Bottom">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" 
+                                                   Foreground="White" 
+                                                   FontSize="16" 
+                                                   Margin="10,5"/>
+                                        <StackPanel Orientation="Horizontal" 
+                                                    Margin="10,0,10,5"
+                                                    HorizontalAlignment="Center">
+                                            <TextBlock Text="❤️" 
+                                                       Foreground="White" 
+                                                       Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding Likes}" 
+                                                       Foreground="White" 
+                                                       Margin="0,0,10,0"/>
+                                            <TextBlock Text="💬" 
+                                                       Foreground="White" 
+                                                       Margin="0,0,5,0"/>
+                                            <TextBlock Text="{Binding Comments}" 
+                                                       Foreground="White"/>
+                                        </StackPanel>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>
